@@ -64,7 +64,7 @@ export default function NuevoProductoPage() {
     }
   }
 
-  const cloudName = process.env.NEXT_PUBLIC_CLOUDINARY_CLOUD_NAME || 'dmkxj8sls';
+  const cloudName = process.env.NEXT_PUBLIC_CLOUDINARY_CLOUD_NAME || 'dmggcdp3u';
 
   const handleImageUpload = (e: React.ChangeEvent<HTMLInputElement>) => {
     const file = e.target.files?.[0];
@@ -84,7 +84,7 @@ export default function NuevoProductoPage() {
     const file = new File([croppedBlob], 'product-image.jpg', { type: 'image/jpeg' });
     const formData = new FormData();
     formData.append('file', file);
-    formData.append('upload_preset', 'joyeria_catalina');
+    formData.append('upload_preset', 'joyeria_esmeralda');
     try {
       const res = await fetch(`https://api.cloudinary.com/v1_1/${cloudName}/image/upload`, {
         method: 'POST',
@@ -139,12 +139,12 @@ export default function NuevoProductoPage() {
   };
 
   if (loading) {
-    return <div className="min-h-screen bg-rosado flex items-center justify-center text-xl text-vino">Cargando...</div>;
+    return <div className="min-h-screen bg-crema flex items-center justify-center text-xl text-cafe-medio">Cargando...</div>;
   }
 
   return (
     <AdminProtected>
-      <div className="min-h-screen bg-rosado">
+      <div className="min-h-screen bg-crema">
         <header className="bg-gradient-to-r from-vino to-vino-dark text-white py-4 px-4 sm:px-6 shadow-lg">
           <div className="max-w-2xl mx-auto flex justify-between items-center">
             <Link href="/admin/productos" className="flex items-center gap-2 text-white hover:text-gray-200 transition">
@@ -173,7 +173,7 @@ export default function NuevoProductoPage() {
                 )}
               </div>
               {uploading ? (
-                <span className="text-vino text-sm">Subiendo...</span>
+                <span className="text-cafe-medio text-sm">Subiendo...</span>
               ) : (
                 <div className="flex gap-2">
                   <div>
@@ -203,7 +203,7 @@ export default function NuevoProductoPage() {
                   <select
                     value={form.modulo_id}
                     onChange={(e) => setForm({ ...form, modulo_id: e.target.value, subcategoria_id: '' })}
-                    className="w-full border border-gray-300 rounded-lg px-3 py-2 focus:ring-2 focus:ring-vino focus:border-vino"
+                    className="w-full border border-gray-300 rounded-lg px-3 py-2 focus:ring-2 focus:ring-vino focus:border-cafe-medio"
                     required
                   >
                     <option value="">Seleccionar...</option>
@@ -218,7 +218,7 @@ export default function NuevoProductoPage() {
                 <select
                   value={form.subcategoria_id}
                   onChange={(e) => setForm({ ...form, subcategoria_id: e.target.value })}
-                  className="w-full border border-gray-300 rounded-lg px-3 py-2 focus:ring-2 focus:ring-vino focus:border-vino"
+                  className="w-full border border-gray-300 rounded-lg px-3 py-2 focus:ring-2 focus:ring-vino focus:border-cafe-medio"
                   disabled={!form.modulo_id}
                 >
                   <option value="">Ninguna</option>
@@ -236,7 +236,7 @@ export default function NuevoProductoPage() {
                   type="number"
                   value={form.precio}
                   onChange={(e) => setForm({ ...form, precio: e.target.value })}
-                  className="w-full border border-gray-300 rounded-lg px-4 py-2.5 focus:ring-2 focus:ring-vino focus:border-vino"
+                  className="w-full border border-gray-300 rounded-lg px-4 py-2.5 focus:ring-2 focus:ring-vino focus:border-cafe-medio"
                   placeholder="9.50"
                   step="0.01"
                   min="0"
@@ -249,7 +249,7 @@ export default function NuevoProductoPage() {
                   type="number"
                   value={form.stock}
                   onChange={(e) => setForm({ ...form, stock: e.target.value })}
-                  className="w-full border border-gray-300 rounded-lg px-4 py-2.5 focus:ring-2 focus:ring-vino focus:border-vino"
+                  className="w-full border border-gray-300 rounded-lg px-4 py-2.5 focus:ring-2 focus:ring-vino focus:border-cafe-medio"
                   min="0"
                   required
                 />
@@ -262,7 +262,7 @@ export default function NuevoProductoPage() {
                   type="checkbox"
                   checked={form.en_liquidacion}
                   onChange={(e) => setForm({ ...form, en_liquidacion: e.target.checked, precio_descuento: '' })}
-                  className="w-5 h-5 rounded text-vino focus:ring-vino"
+                  className="w-5 h-5 rounded text-cafe-medio focus:ring-vino"
                 />
                 <span className="font-medium text-gray-700">En Liquidación</span>
               </label>
@@ -273,7 +273,7 @@ export default function NuevoProductoPage() {
                     type="number"
                     value={form.precio_descuento}
                     onChange={(e) => setForm({ ...form, precio_descuento: e.target.value })}
-                    className="w-full border border-gray-300 rounded-lg px-4 py-2.5 focus:ring-2 focus:ring-vino focus:border-vino"
+                    className="w-full border border-gray-300 rounded-lg px-4 py-2.5 focus:ring-2 focus:ring-vino focus:border-cafe-medio"
                     placeholder="8.00"
                     step="0.01"
                     min="0"
@@ -285,7 +285,7 @@ export default function NuevoProductoPage() {
             <div className="bg-gray-100 rounded-lg px-4 py-3">
               <div className="flex justify-between items-center">
                 <span className="text-sm text-gray-600">Código:</span>
-                <span className="font-bold text-vino text-lg">{codigo || 'Selecciona un módulo'}</span>
+                <span className="font-bold text-cafe-medio text-lg">{codigo || 'Selecciona un módulo'}</span>
               </div>
             </div>
 
@@ -293,7 +293,7 @@ export default function NuevoProductoPage() {
               <Link href="/admin/productos" className="flex-1 border border-gray-300 py-3 rounded-lg hover:bg-gray-100 font-medium text-center">
                 Cancelar
               </Link>
-              <button type="submit" disabled={guardando} className="flex-1 bg-vino text-white py-3 rounded-lg hover:bg-vino-dark font-medium disabled:opacity-50">
+              <button type="submit" disabled={guardando} className="flex-1 bg-cafe-medio text-white py-3 rounded-lg hover:bg-cafe-medio-dark font-medium disabled:opacity-50">
                 {guardando ? 'Guardando...' : 'Crear Producto'}
               </button>
             </div>

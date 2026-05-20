@@ -87,7 +87,7 @@ export function ImageCropModal({ imageSrc, onClose, onCropComplete }: ImageCropM
     <div className="fixed inset-0 bg-black/90 flex items-center justify-center z-[100] p-2 sm:p-4">
       <div className="bg-white rounded-2xl w-full h-full sm:w-full sm:max-w-md sm:h-auto overflow-hidden flex flex-col">
         <div className="p-3 sm:p-4 border-b border-gray-200">
-          <h3 className="text-lg font-bold text-negro">Recortar Imagen</h3>
+          <h3 className="text-lg font-bold text-cafe-oscuro">Recortar Imagen</h3>
           <p className="text-sm text-gray-500">Ajusta el tamaÃ±o y posiciÃ³n</p>
         </div>
 
@@ -131,7 +131,7 @@ export function ImageCropModal({ imageSrc, onClose, onCropComplete }: ImageCropM
             <button
               onClick={getCroppedImg}
               disabled={loading}
-              className="flex-1 bg-vino text-white py-2 sm:py-2.5 rounded-lg hover:bg-vino-dark font-medium transition-colors disabled:opacity-50 flex items-center justify-center gap-2 text-sm sm:text-base"
+              className="flex-1 bg-cafe-medio text-white py-2 sm:py-2.5 rounded-lg hover:bg-cafe-medio-dark font-medium transition-colors disabled:opacity-50 flex items-center justify-center gap-2 text-sm sm:text-base"
             >
               {loading ? (
                 <>

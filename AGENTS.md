@@ -1,4 +1,4 @@
-# Joyería Catalina - Documentación del Proyecto
+# Joyería Esmeralda - Documentación del Proyecto
 
 ## Stack Tecnológico
 

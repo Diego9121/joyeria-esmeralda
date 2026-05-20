@@ -139,7 +139,7 @@ function ProductosAdminContent() {
   };
 
   if (loading) {
-    return <div className="min-h-screen bg-rosado flex items-center justify-center text-xl text-vino">Cargando...</div>;
+    return <div className="min-h-screen bg-rosado flex items-center justify-center text-xl text-cafe-medio">Cargando...</div>;
   }
 
   return (
@@ -165,7 +165,7 @@ function ProductosAdminContent() {
             <select
               value={filterModulo}
               onChange={(e) => handleModuloChange(e.target.value)}
-              className="w-full sm:w-auto px-4 py-2 border border-gray-300 rounded-lg focus:ring-2 focus:ring-vino focus:border-vino bg-white"
+              className="w-full sm:w-auto px-4 py-2 border border-gray-300 rounded-lg focus:ring-2 focus:ring-vino focus:border-cafe-medio bg-white"
             >
               <option value="">Todos los módulos</option>
               {modulos.map(m => (
@@ -175,7 +175,7 @@ function ProductosAdminContent() {
             <select
               value={filterSubcategoria}
               onChange={(e) => handleSubcategoriaChange(e.target.value)}
-              className="w-full sm:w-auto px-4 py-2 border border-gray-300 rounded-lg focus:ring-2 focus:ring-vino focus:border-vino bg-white"
+              className="w-full sm:w-auto px-4 py-2 border border-gray-300 rounded-lg focus:ring-2 focus:ring-vino focus:border-cafe-medio bg-white"
               disabled={!filterModulo}
             >
               <option value="">Todas las subcategorías</option>
@@ -213,7 +213,7 @@ function ProductosAdminContent() {
 
         <div className="bg-white rounded-xl shadow-md overflow-x-auto">
           <table className="w-full min-w-[600px]">
-            <thead className="bg-vino text-white">
+            <thead className="bg-cafe-medio text-white">
               <tr>
                 <th className="px-4 py-3 text-left w-24">Imagen</th>
                 <th className="px-4 py-3 text-left">Código</th>
@@ -238,7 +238,7 @@ function ProductosAdminContent() {
                       </div>
                     )}
                   </td>
-                  <td className="px-4 py-3 font-semibold text-vino">{product.codigo}</td>
+                  <td className="px-4 py-3 font-semibold text-cafe-medio">{product.codigo}</td>
                   <td className="px-4 py-3">{getModuloNombre(product.modulo_id)}</td>
                   <td className="px-4 py-3">{getSubcategoriaNombre(product.subcategoria_id)}</td>
                   <td className="px-4 py-3 text-center font-semibold">
@@ -393,7 +393,7 @@ function NuevoModuloModal({ onClose, onSave }: NuevoModuloModalProps) {
   return (
     <div className="fixed inset-0 bg-black bg-opacity-50 flex items-center justify-center p-4 z-[60]">
       <div className="bg-white rounded-2xl p-6 w-full max-w-md">
-        <h2 className="text-xl font-bold text-negro mb-4">Nuevo Módulo</h2>
+        <h2 className="text-xl font-bold text-cafe-oscuro mb-4">Nuevo Módulo</h2>
         <form onSubmit={handleSubmit} className="space-y-4">
           <div>
             <label className="block text-sm font-medium text-gray-700 mb-1">Nombre del Módulo</label>
@@ -401,7 +401,7 @@ function NuevoModuloModal({ onClose, onSave }: NuevoModuloModalProps) {
               type="text"
               value={nombre}
               onChange={(e) => setNombre(e.target.value)}
-              className="w-full border border-gray-300 rounded-lg px-4 py-2.5 focus:ring-2 focus:ring-vino focus:border-vino"
+              className="w-full border border-gray-300 rounded-lg px-4 py-2.5 focus:ring-2 focus:ring-vino focus:border-cafe-medio"
               placeholder="Ej: Anillos"
               required
             />
@@ -412,7 +412,7 @@ function NuevoModuloModal({ onClose, onSave }: NuevoModuloModalProps) {
               type="text"
               value={prefijo}
               onChange={(e) => setPrefijo(e.target.value.toUpperCase())}
-              className="w-full border border-gray-300 rounded-lg px-4 py-2.5 focus:ring-2 focus:ring-vino focus:border-vino"
+              className="w-full border border-gray-300 rounded-lg px-4 py-2.5 focus:ring-2 focus:ring-vino focus:border-cafe-medio"
               placeholder="Ej: AN"
               maxLength={3}
               required
@@ -463,7 +463,7 @@ function NuevaSubcategoriaModal({ modulos, onClose, onSave }: NuevaSubcategoriaM
   return (
     <div className="fixed inset-0 bg-black bg-opacity-50 flex items-center justify-center p-4 z-[60]">
       <div className="bg-white rounded-2xl p-6 w-full max-w-md">
-        <h2 className="text-xl font-bold text-negro mb-4">Nueva Subcategoría</h2>
+        <h2 className="text-xl font-bold text-cafe-oscuro mb-4">Nueva Subcategoría</h2>
         <form onSubmit={handleSubmit} className="space-y-4">
           <div>
             <label className="block text-sm font-medium text-gray-700 mb-1">Nombre de Subcategoría</label>
@@ -471,7 +471,7 @@ function NuevaSubcategoriaModal({ modulos, onClose, onSave }: NuevaSubcategoriaM
               type="text"
               value={nombre}
               onChange={(e) => setNombre(e.target.value)}
-              className="w-full border border-gray-300 rounded-lg px-4 py-2.5 focus:ring-2 focus:ring-vino focus:border-vino"
+              className="w-full border border-gray-300 rounded-lg px-4 py-2.5 focus:ring-2 focus:ring-vino focus:border-cafe-medio"
               placeholder="Ej: Compromiso"
               required
             />
@@ -481,7 +481,7 @@ function NuevaSubcategoriaModal({ modulos, onClose, onSave }: NuevaSubcategoriaM
             <select
               value={moduloId}
               onChange={(e) => setModuloId(e.target.value)}
-              className="w-full border border-gray-300 rounded-lg px-4 py-2.5 focus:ring-2 focus:ring-vino focus:border-vino"
+              className="w-full border border-gray-300 rounded-lg px-4 py-2.5 focus:ring-2 focus:ring-vino focus:border-cafe-medio"
               required
             >
               {modulos.map(m => (
@@ -495,7 +495,7 @@ function NuevaSubcategoriaModal({ modulos, onClose, onSave }: NuevaSubcategoriaM
               type="text"
               value={prefijo}
               onChange={(e) => setPrefijo(e.target.value.toUpperCase())}
-              className="w-full border border-gray-300 rounded-lg px-4 py-2.5 focus:ring-2 focus:ring-vino focus:border-vino"
+              className="w-full border border-gray-300 rounded-lg px-4 py-2.5 focus:ring-2 focus:ring-vino focus:border-cafe-medio"
               placeholder="Ej: C"
               maxLength={3}
             />
@@ -514,7 +514,7 @@ function NuevaSubcategoriaModal({ modulos, onClose, onSave }: NuevaSubcategoriaM
 
 export default function ProductosAdmin() {
   return (
-    <Suspense fallback={<div className="min-h-screen bg-rosado flex items-center justify-center text-xl text-vino">Cargando...</div>}>
+    <Suspense fallback={<div className="min-h-screen bg-rosado flex items-center justify-center text-xl text-cafe-medio">Cargando...</div>}>
       <ProductosAdminContent />
     </Suspense>
   );

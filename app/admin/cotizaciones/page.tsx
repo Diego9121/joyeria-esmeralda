@@ -117,7 +117,7 @@ export default function CotizacionesAdmin() {
   };
 
   if (loading) {
-    return <div className="min-h-screen bg-rosado flex items-center justify-center text-xl text-vino">Cargando...</div>;
+    return <div className="min-h-screen bg-rosado flex items-center justify-center text-xl text-cafe-medio">Cargando...</div>;
   }
 
   return (
@@ -169,7 +169,7 @@ export default function CotizacionesAdmin() {
               <div key={cotizacion.id} className={`bg-white rounded-xl shadow-md overflow-hidden ${stockInsuficiente && cotizacion.estado === 'PENDIENTE' ? 'ring-2 ring-red-400' : ''}`}>
                 <div className="bg-gray-50 p-4 flex flex-wrap justify-between items-center gap-4">
                   <div>
-                    <h3 className="font-bold text-lg text-negro">{cotizacion.cliente_nombre}</h3>
+                    <h3 className="font-bold text-lg text-cafe-oscuro">{cotizacion.cliente_nombre}</h3>
                     <p className="text-gray-600">{cotizacion.cliente_celular}</p>
                     <p className="text-sm text-gray-500">
                       {cotizacion.cliente_departamento} - {cotizacion.cliente_provincia}
@@ -184,7 +184,7 @@ export default function CotizacionesAdmin() {
                 </div>
 
                 <div className="p-4">
-                  <h4 className="font-semibold text-negro mb-3">Productos:</h4>
+                  <h4 className="font-semibold text-cafe-oscuro mb-3">Productos:</h4>
                   <div className="space-y-2">
                     {productos.map((prod, idx) => {
                       const stockDisp = getStockProducto(prod.producto_id);
@@ -192,7 +192,7 @@ export default function CotizacionesAdmin() {
                       return (
                         <div key={idx} className={`flex justify-between items-center border-b border-gray-100 pb-2 ${sinStock ? 'bg-red-50 px-2 py-1 rounded' : ''}`}>
                           <div className="flex items-center gap-2">
-                            <span className="font-medium text-vino">{prod.codigo}</span>
+                            <span className="font-medium text-cafe-medio">{prod.codigo}</span>
                             <span className="text-gray-600">{prod.nombre}</span>
                             {sinStock && (
                               <span className="text-xs bg-red-500 text-white px-2 py-0.5 rounded-full">
@@ -209,9 +209,9 @@ export default function CotizacionesAdmin() {
                     })}
                   </div>
 
-                  <div className="mt-4 pt-4 border-t-2 border-vino flex justify-between items-center">
-                    <span className="text-lg font-bold text-negro">Total:</span>
-                    <span className="text-2xl font-bold text-vino">{formatCurrency(total)}</span>
+                  <div className="mt-4 pt-4 border-t-2 border-cafe-medio flex justify-between items-center">
+                    <span className="text-lg font-bold text-cafe-oscuro">Total:</span>
+                    <span className="text-2xl font-bold text-cafe-medio">{formatCurrency(total)}</span>
                   </div>
 
                   {cotizacion.cliente_notas && (

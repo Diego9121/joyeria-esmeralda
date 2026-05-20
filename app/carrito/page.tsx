@@ -225,7 +225,7 @@ export default function CarritoPage() {
     const formatPrecio = (precio: number) => `${precio.toFixed(2)} Bs`;
 
     let mensajeTexto = `━━━━━━━━━━━━━━━━
- JOYERÍA CATALINA - COTIZACIÓN
+ JOYERÍA ESMERALDA - COTIZACIÓN
 ━━━━━━━━━━━━━━━━
  DATOS DEL CLIENTE
 ━━━━━━━━━━━━━━━━
@@ -287,7 +287,7 @@ Después de este tiempo, los artículos vuelven a estar disponibles.
     : [];
 
   if (loading) {
-    return <div className="min-h-screen bg-white flex items-center justify-center text-negro">Cargando carrito...</div>;
+    return <div className="min-h-screen bg-white flex items-center justify-center text-cafe-oscuro">Cargando carrito...</div>;
   }
 
   if (productos.length === 0) {
@@ -300,9 +300,9 @@ Después de este tiempo, los artículos vuelven a estar disponibles.
             <path d="M16 10a4 4 0 01-8 0" />
           </svg>
         </div>
-        <h1 className="text-2xl font-bold text-negro mb-3">Tu carrito está vacío</h1>
+        <h1 className="text-2xl font-bold text-cafe-oscuro mb-3">Tu carrito está vacío</h1>
         <p className="text-gray-500 mb-8 text-center">Explora nuestras categorías para agregar productos</p>
-        <Link href="/" className="px-8 py-3 bg-vino text-white rounded-full font-semibold hover:bg-vino-dark transition">
+        <Link href="/" className="px-8 py-3 bg-cafe-medio text-white rounded-full font-semibold hover:bg-cafe-medio-dark transition">
           Explorar categorías
         </Link>
       </div>
@@ -317,10 +317,10 @@ Después de este tiempo, los artículos vuelven a estar disponibles.
             <path strokeLinecap="round" strokeLinejoin="round" strokeWidth="2" d="M5 13l4 4L19 7" />
           </svg>
         </div>
-        <h1 className="text-2xl font-bold text-negro mb-3">¡Cotización Enviada!</h1>
+        <h1 className="text-2xl font-bold text-cafe-oscuro mb-3">¡Cotización Enviada!</h1>
         <p className="text-gray-500 mb-2 text-center">Tu mensaje se ha abierto en WhatsApp</p>
         <p className="text-gray-400 text-sm mb-8 text-center">Envía el mensaje para completar tu solicitud</p>
-        <Link href="/" className="px-8 py-3 bg-vino text-white rounded-full font-semibold hover:bg-vino-dark transition">
+        <Link href="/" className="px-8 py-3 bg-cafe-medio text-white rounded-full font-semibold hover:bg-cafe-medio-dark transition">
           Volver al inicio
         </Link>
       </div>
@@ -337,7 +337,7 @@ Después de este tiempo, los artículos vuelven a estar disponibles.
             </svg>
             <span>Continuar Comprando</span>
           </Link>
-          <span className="bg-vino text-white px-4 py-2 rounded-full font-semibold text-sm">
+          <span className="bg-cafe-medio text-white px-4 py-2 rounded-full font-semibold text-sm">
             {totalItems} producto{totalItems !== 1 ? 's' : ''}
           </span>
         </div>
@@ -345,7 +345,7 @@ Después de este tiempo, los artículos vuelven a estar disponibles.
 
       <main className="max-w-4xl mx-auto px-4 py-8">
         <div className="flex justify-between items-center mb-6">
-          <h1 className="text-2xl font-bold text-negro">Carrito de Compras</h1>
+          <h1 className="text-2xl font-bold text-cafe-oscuro">Carrito de Compras</h1>
           <button onClick={clearCart} className="text-red-500 hover:text-red-600 text-sm font-medium transition-colors">
             Vaciar carrito
           </button>
@@ -360,23 +360,23 @@ Después de este tiempo, los artículos vuelven a estar disponibles.
             return (
               <div key={producto.id} className="bg-white rounded-xl p-5 shadow-sm border border-gray-100 flex flex-wrap gap-4 items-center">
                 <div className="flex-1 min-w-[200px]">
-                  <span className="text-negro font-semibold text-sm uppercase">{producto.modulo_nombre}{producto.subcategoria_nombre ? ` (${producto.subcategoria_nombre})` : ''}</span>
-                  <span className="text-vino font-bold text-sm block mt-1">{producto.codigo}</span>
+                  <span className="text-cafe-oscuro font-semibold text-sm uppercase">{producto.modulo_nombre}{producto.subcategoria_nombre ? ` (${producto.subcategoria_nombre})` : ''}</span>
+                  <span className="text-cafe-medio font-bold text-sm block mt-1">{producto.codigo}</span>
                   <div className="flex items-center gap-3 mt-2">
                     {producto.precio_descuento ? (
                       <>
                         <span className="text-gray-400 line-through text-sm">{formatCurrency(producto.precio)}</span>
-                        <span className="text-vino font-bold">{formatCurrency(producto.precio_descuento)}</span>
+                        <span className="text-cafe-medio font-bold">{formatCurrency(producto.precio_descuento)}</span>
                       </>
                     ) : (
-                      <span className="text-lg font-bold text-negro">{formatCurrency(producto.precio)}</span>
+                      <span className="text-lg font-bold text-cafe-oscuro">{formatCurrency(producto.precio)}</span>
                     )}
                     <span className="text-gray-400 text-sm">c/u</span>
                   </div>
                 </div>
-                <span className="font-bold text-xl text-negro">x{cantidad}</span>
+                <span className="font-bold text-xl text-cafe-oscuro">x{cantidad}</span>
                 <div className="text-right min-w-[100px]">
-                  <span className="text-xl font-bold text-negro">{formatCurrency(subtotal)}</span>
+                  <span className="text-xl font-bold text-cafe-oscuro">{formatCurrency(subtotal)}</span>
                 </div>
               </div>
             );
@@ -385,8 +385,8 @@ Después de este tiempo, los artículos vuelven a estar disponibles.
 
         <div className="bg-white rounded-xl p-6 shadow-sm border border-gray-100 mb-8">
           <div className="flex justify-between items-center">
-            <span className="text-2xl font-bold text-negro">Total:</span>
-            <span className="text-3xl font-bold text-negro">{formatCurrency(roundTotalGeneral(getTotalOriginal()))}</span>
+            <span className="text-2xl font-bold text-cafe-oscuro">Total:</span>
+            <span className="text-3xl font-bold text-cafe-oscuro">{formatCurrency(roundTotalGeneral(getTotalOriginal()))}</span>
           </div>
         </div>
 
@@ -394,7 +394,7 @@ Después de este tiempo, los artículos vuelven a estar disponibles.
           <button
             onClick={scrollToForm}
             disabled={productos.length === 0}
-            className="w-full py-4 text-lg font-semibold rounded-xl transition shadow-lg disabled:bg-gray-300 disabled:text-gray-500 disabled:cursor-not-allowed bg-vino hover:bg-vino-dark text-white"
+            className="w-full py-4 text-lg font-semibold rounded-xl transition shadow-lg disabled:bg-gray-300 disabled:text-gray-500 disabled:cursor-not-allowed bg-cafe-medio hover:bg-cafe-medio-dark text-white"
           >
             {productos.length === 0 ? 'Agrega productos al carrito' : 'Completar Cotización'}
           </button>
@@ -407,27 +407,27 @@ Después de este tiempo, los artículos vuelven a estar disponibles.
               </p>
             </div>
 
-            <h2 className="text-xl font-bold text-negro mb-6">Datos de Envío</h2>
+            <h2 className="text-xl font-bold text-cafe-oscuro mb-6">Datos de Envío</h2>
 
             <div className="space-y-5">
               <div>
-                <label className="block text-sm font-medium text-negro mb-2">Nombre completo *</label>
+                <label className="block text-sm font-medium text-cafe-oscuro mb-2">Nombre completo *</label>
                 <input
                   type="text"
                   value={formData.nombre}
                   onChange={(e) => setFormData({ ...formData, nombre: e.target.value })}
-                  className="w-full border border-gray-200 rounded-lg px-4 py-3 focus:ring-2 focus:ring-vino focus:border-vino transition"
+                  className="w-full border border-gray-200 rounded-lg px-4 py-3 focus:ring-2 focus:ring-vino focus:border-cafe-medio transition"
                   required
                 />
               </div>
 
               <div>
-                <label className="block text-sm font-medium text-negro mb-2">Celular (WhatsApp) *</label>
+                <label className="block text-sm font-medium text-cafe-oscuro mb-2">Celular (WhatsApp) *</label>
                 <input
                   type="tel"
                   value={formData.celular}
                   onChange={(e) => setFormData({ ...formData, celular: e.target.value })}
-                  className="w-full border border-gray-200 rounded-lg px-4 py-3 focus:ring-2 focus:ring-vino focus:border-vino transition"
+                  className="w-full border border-gray-200 rounded-lg px-4 py-3 focus:ring-2 focus:ring-vino focus:border-cafe-medio transition"
                   placeholder="Ej: 71123456"
                   required
                 />
@@ -435,11 +435,11 @@ Después de este tiempo, los artículos vuelven a estar disponibles.
 
               <div className="grid md:grid-cols-2 gap-5">
                 <div>
-                  <label className="block text-sm font-medium text-negro mb-2">Departamento *</label>
+                  <label className="block text-sm font-medium text-cafe-oscuro mb-2">Departamento *</label>
                   <select
                     value={formData.departamento}
                     onChange={(e) => setFormData({ ...formData, departamento: e.target.value })}
-                    className="w-full border border-gray-200 rounded-lg px-4 py-3 focus:ring-2 focus:ring-vino focus:border-vino transition"
+                    className="w-full border border-gray-200 rounded-lg px-4 py-3 focus:ring-2 focus:ring-vino focus:border-cafe-medio transition"
                     required
                   >
                     <option value="">Seleccionar...</option>
@@ -449,12 +449,12 @@ Después de este tiempo, los artículos vuelven a estar disponibles.
                   </select>
                 </div>
                 <div>
-                  <label className="block text-sm font-medium text-negro mb-2">Destino *</label>
+                  <label className="block text-sm font-medium text-cafe-oscuro mb-2">Destino *</label>
                   <input
                     type="text"
                     value={formData.provincia}
                     onChange={(e) => setFormData({ ...formData, provincia: e.target.value })}
-                    className="w-full border border-gray-200 rounded-lg px-4 py-3 focus:ring-2 focus:ring-vino focus:border-vino transition"
+                    className="w-full border border-gray-200 rounded-lg px-4 py-3 focus:ring-2 focus:ring-vino focus:border-cafe-medio transition"
                     placeholder="Ej: Ciudad, Zona, Barrio..."
                     required
                   />
@@ -462,11 +462,11 @@ Después de este tiempo, los artículos vuelven a estar disponibles.
               </div>
 
               <div>
-                <label className="block text-sm font-medium text-negro mb-2">Notas (opcional)</label>
+                <label className="block text-sm font-medium text-cafe-oscuro mb-2">Notas (opcional)</label>
                 <textarea
                   value={formData.notas}
                   onChange={(e) => setFormData({ ...formData, notas: e.target.value })}
-                  className="w-full border border-gray-200 rounded-lg px-4 py-3 h-24 focus:ring-2 focus:ring-vino focus:border-vino transition"
+                  className="w-full border border-gray-200 rounded-lg px-4 py-3 h-24 focus:ring-2 focus:ring-vino focus:border-cafe-medio transition"
                   placeholder="Indica la dirección exacta o cualquier otra indicación..."
                 />
               </div>

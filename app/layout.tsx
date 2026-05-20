@@ -11,21 +11,24 @@ const montserrat = Montserrat({
 });
 
 export const metadata: Metadata = {
-  title: "Joyería Catalina - Joyería Exclusiva en Bolivia",
-  description: "Encuentra piezas únicas de joyería artesanal. Aretes, collares, pulseras, anillos y conjuntos en oro y plata. Envíos a todo Bolivia.",
-  keywords: ["joyería", "aretes", "collares", "pulseras", "anillos", "bolivia", "joyería artesanal", "regalo"],
-  authors: [{ name: "Joyería Catalina" }],
+  title: "Joyería Esmeralda - Joyería Exclusiva en Bolivia",
+  description: "Descubre nuestra exclusiva colección de joyería artesanal en Bolivia. Aretes, collares, pulseras y más. Envíos a todo el país.",
+  authors: [{ name: "Joyería Esmeralda" }],
   openGraph: {
-    title: "Joyería Catalina - Joyería Exclusiva",
-    description: "Piezas únicas diseñadas para brillar en cada momento especial. Envíos a todo Bolivia.",
-    url: "https://joyeria-catalina.pages.dev",
-    siteName: "Joyería Catalina",
+    title: "Joyería Esmeralda - Joyería Exclusiva",
+    description: "Descubre nuestra exclusiva colección de joyería artesanal en Bolivia.",
+    url: "https://joyeria-esmeralda.com",
+    siteName: "Joyería Esmeralda",
     locale: "es_BO",
     type: "website",
   },
   twitter: {
+    title: "Joyería Esmeralda - Joyería Exclusiva",
+    description: "Descubre nuestra exclusiva colección de joyería artesanal en Bolivia.",
+  },
+  twitter: {
     card: "summary_large_image",
-    title: "Joyería Catalina - Joyería Exclusiva",
+    title: "Joyería Esmeralda - Joyería Exclusiva",
     description: "Piezas únicas de joyería artesanal en Bolivia.",
   },
   icons: {

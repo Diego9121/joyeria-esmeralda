@@ -63,19 +63,19 @@ export default function Dashboard() {
   return (
     <AdminProtected>
       <div className="min-h-screen bg-gray-50">
-      <header className="bg-negro shadow-lg border-b border-vino/30">
+      <header className="bg-cafe-oscuro shadow-lg border-b border-white/20">
         <div className="max-w-7xl mx-auto flex justify-between items-start gap-4 py-3 px-4">
           <div className="flex items-center gap-3">
-            <div className="w-10 h-10 rounded-full bg-gradient-to-br from-vino to-vino-dark flex items-center justify-center shadow-md ring-2 ring-vino/30">
-              <span className="text-negro text-base font-bold">JC</span>
+            <div className="w-10 h-10 rounded-full bg-gradient-to-br from-cafe-medio to-cafe-oscuro flex items-center justify-center shadow-md ring-2 ring-white/30">
+              <span className="text-crema text-base font-bold">JC</span>
             </div>
             <div>
               <h1 className="text-lg font-bold text-white">Panel Admin</h1>
-              <p className="text-xs text-vino tracking-widest uppercase">Joyería Catalina</p>
+              <p className="text-xs text-crema tracking-widest uppercase">Joyería Esmeralda</p>
             </div>
           </div>
           <div className="flex flex-col gap-2">
-<Link href="/" className="px-4 py-2 rounded-lg bg-gray-800 hover:bg-gray-700 text-white transition text-sm text-center font-medium border border-vino/30">
+<Link href="/" className="px-4 py-2 rounded-lg bg-white/10 hover:bg-white/20 text-white transition text-sm text-center font-medium border border-white/30">
                 Ver Catálogo
               </Link>
               <button onClick={logout} className="px-4 py-2 rounded-lg bg-red-500 hover:bg-red-600 text-white transition text-sm text-center font-medium">
@@ -87,17 +87,17 @@ export default function Dashboard() {
 
       <main className="max-w-7xl mx-auto px-4 py-8">
         <div className="grid grid-cols-2 md:grid-cols-4 gap-4 mb-8">
-          <Link href="/admin/productos" className="bg-white rounded-2xl p-5 shadow-md hover:shadow-xl transition-all group border-b-4 border-vino">
+          <Link href="/admin/productos" className="bg-white rounded-2xl p-5 shadow-md hover:shadow-xl transition-all group border-b-4 border-cafe-medio">
             <div className="flex items-center gap-3 mb-3">
-              <div className="w-10 h-10 rounded-xl bg-vino/10 flex items-center justify-center">
-                <svg className="w-5 h-5 text-vino" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+              <div className="w-10 h-10 rounded-xl bg-cafe-medio/10 flex items-center justify-center">
+                <svg className="w-5 h-5 text-cafe-medio" fill="none" stroke="currentColor" viewBox="0 0 24 24">
                   <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M20 7l-8-4-8 4m16 0l-8 4m8-4v10l-8 4m0-10L4 7m8 4v10M4 7v10l8 4" />
                 </svg>
               </div>
               <span className="text-xs font-bold text-gray-500 uppercase tracking-wide">Total</span>
             </div>
-            <div className="text-3xl font-bold text-negro mb-1">{stats.totalProductos}</div>
-            <div className="text-sm text-vino font-medium">Productos</div>
+            <div className="text-3xl font-bold text-cafe-oscuro mb-1">{stats.totalProductos}</div>
+            <div className="text-sm text-cafe-medio font-medium">Productos</div>
           </Link>
 
           <Link href="/admin/productos?filter=agotados" className="bg-white rounded-2xl p-5 shadow-md hover:shadow-xl transition-all group border-b-4 border-red-500">
@@ -161,7 +161,7 @@ export default function Dashboard() {
             <div className="grid grid-cols-2 sm:grid-cols-3 md:grid-cols-5 gap-3">
               {productosAlerta.map(producto => (
                 <div key={producto.id} className={`bg-gray-50 rounded-lg p-3 shadow-sm ${producto.stock === 0 ? 'border-2 border-red-300' : 'border border-yellow-200'}`}>
-                  <p className="text-xs text-vino font-bold">{producto.codigo}</p>
+                  <p className="text-xs text-cafe-medio font-bold">{producto.codigo}</p>
                   <p className={`text-lg font-bold mt-1 ${producto.stock === 0 ? 'text-red-500' : 'text-yellow-600'}`}>
                     {producto.stock === 0 ? 'AGOTADO' : `Stock: ${producto.stock}`}
                   </p>
@@ -173,22 +173,22 @@ export default function Dashboard() {
 
         <div className="grid md:grid-cols-2 gap-8">
           <div className="bg-white rounded-2xl p-6 shadow-md border border-gray-100">
-            <h2 className="text-lg font-bold text-negro mb-4 flex items-center gap-2">
-              <svg className="w-5 h-5 text-vino" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+            <h2 className="text-lg font-bold text-cafe-oscuro mb-4 flex items-center gap-2">
+              <svg className="w-5 h-5 text-cafe-medio" fill="none" stroke="currentColor" viewBox="0 0 24 24">
                 <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M13 10V3L4 14h7v7l9-11h-7z" />
               </svg>
               Gestión Rápida
             </h2>
             <div className="space-y-3">
-              <Link href="/admin/productos" className="flex items-center gap-4 bg-gradient-to-r from-vino to-vino-dark text-negro p-4 rounded-xl hover:shadow-lg transition-all group">
-                <div className="w-12 h-12 bg-white/30 rounded-xl flex items-center justify-center group-hover:scale-110 transition-transform">
-                  <svg className="w-6 h-6" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+              <Link href="/admin/productos" className="flex items-center gap-4 bg-gradient-to-r from-cafe-medio to-cafe-oscuro text-white p-4 rounded-xl hover:shadow-lg transition-all group">
+                <div className="w-12 h-12 bg-white/20 rounded-xl flex items-center justify-center group-hover:scale-110 transition-transform">
+                  <svg className="w-6 h-6 text-white" fill="none" stroke="currentColor" viewBox="0 0 24 24">
                     <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M20 7l-8-4-8 4m16 0l-8 4m8-4v10l-8 4m0-10L4 7m8 4v10M4 7v10l8 4" />
                   </svg>
                 </div>
                 <div>
-                  <p className="font-bold text-lg text-negro">Gestionar Productos</p>
-                  <p className="text-sm text-gray-600">Agregar, editar o eliminar productos</p>
+                  <p className="font-bold text-lg text-white">Gestionar Productos</p>
+                  <p className="text-sm text-white/80">Agregar, editar o eliminar productos</p>
                 </div>
               </Link>
               <Link href="/admin/modulos" className="flex items-center gap-4 bg-gradient-to-r from-gray-700 to-gray-800 text-white p-4 rounded-xl hover:shadow-lg transition-all group">
@@ -222,8 +222,8 @@ export default function Dashboard() {
           </div>
 
           <div className="bg-white rounded-2xl p-6 shadow-md border border-gray-100">
-            <h2 className="text-lg font-bold text-negro mb-4 flex items-center gap-2">
-              <svg className="w-5 h-5 text-vino" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+            <h2 className="text-lg font-bold text-cafe-oscuro mb-4 flex items-center gap-2">
+              <svg className="w-5 h-5 text-cafe-medio" fill="none" stroke="currentColor" viewBox="0 0 24 24">
                 <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M12 8v4l3 3m6-3a9 9 0 11-18 0 9 9 0 0118 0z" />
               </svg>
               Últimas Cotizaciones
@@ -278,10 +278,10 @@ function CotizacionesRecientes() {
   return (
     <div className="space-y-3">
       {cotizaciones.map(c => (
-        <div key={c.id} className="border border-gray-100 rounded-xl p-4 hover:border-vino/30 hover:bg-vino/5 transition-all">
+        <div key={c.id} className="border border-gray-100 rounded-xl p-4 hover:border-cafe-medio/30 hover:bg-cafe-medio/5 transition-all">
           <div className="flex justify-between items-start mb-2">
             <div>
-              <p className="font-semibold text-negro">{c.cliente_nombre}</p>
+              <p className="font-semibold text-cafe-oscuro">{c.cliente_nombre}</p>
               <p className="text-sm text-gray-400">{formatDate(c.created_at)}</p>
             </div>
             <span className={`text-xs px-3 py-1 rounded-full font-medium ${
@@ -295,7 +295,7 @@ function CotizacionesRecientes() {
           </div>
           <div className="flex justify-between items-center">
             <p className="text-sm text-gray-500">{c.cliente_celular}</p>
-            <p className="font-bold text-vino">{getTotal(c.productos || []).toFixed(2)} Bs</p>
+            <p className="font-bold text-cafe-medio">{getTotal(c.productos || []).toFixed(2)} Bs</p>
           </div>
         </div>
       ))}

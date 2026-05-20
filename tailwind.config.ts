@@ -8,16 +8,22 @@ module.exports = {
   theme: {
     extend: {
       colors: {
-        vino: {
-          DEFAULT: '#C9A227',
-          dark: '#A68520',
-          light: '#E8D48A',
+        cafeOscuro: {
+          DEFAULT: '#5D4037',
+          light: '#6D4C41',
         },
-        rosado: '#FAF9F6',
-        negro: '#1A1A1A',
-        plomo: {
-          DEFAULT: '#9CA3AF',
-          dark: '#4B5563',
+        cafeMedio: {
+          DEFAULT: '#6D4C41',
+          dark: '#5D4037',
+          light: '#8D6E63',
+        },
+        cafeClaro: '#A1887F',
+        crema: '#F5F0E8',
+        cafe: {
+          DEFAULT: '#6D4C41',
+          oscuro: '#5D4037',
+          claro: '#A1887F',
+          medio: '#6D4C41',
         },
       },
     },

@@ -1,4 +1,4 @@
-# Joyería Bella - Especificación del Proyecto
+# Joyería Esmeralda - Especificación del Proyecto
 
 ## Stack Tecnológico
 - **Frontend/Hosting**: Next.js + Vercel (gratuito)
