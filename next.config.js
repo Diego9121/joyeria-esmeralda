@@ -7,8 +7,8 @@ const nextConfig = {
     remotePatterns: [
       { protocol: 'https', hostname: 'res.cloudinary.com' },
       { protocol: 'https', hostname: 'images.unsplash.com' },
-      { protocol: 'https', hostname: 'zszvnsqozyaaxbpqpnrp.supabase.co' },
-      { protocol: 'https', hostname: 'zszvnsqozyaaxbpqpnrp.supabase.storage.supabase.co' },
+      { protocol: 'https', hostname: 'qrzmwqpvltwtvdnrlwin.supabase.co' },
+      { protocol: 'https', hostname: 'qrzmwqpvltwtvdnrlwin.supabase.storage.supabase.co' },
     ],
   },
   compiler: {
