@@ -1,7 +1,38 @@
 import { NextResponse } from 'next/server';
-import { createClient } from '@supabase/supabase-js';
+import { createClient, SupabaseClient } from '@supabase/supabase-js';
+import { generarSiguienteCodigo } from '@/lib/productCode';
 
 export const dynamic = 'force-dynamic';
+
+async function regenerarCodigo(supabaseAdmin: SupabaseClient, moduloId: string, subcategoriaId?: string | null): Promise<string> {
+  const { data: modulo } = await supabaseAdmin
+    .from('modulos')
+    .select('prefijo_codigo')
+    .eq('id', moduloId)
+    .single();
+
+  let prefijo = modulo?.prefijo_codigo || '';
+
+  if (subcategoriaId) {
+    const { data: subcategoria } = await supabaseAdmin
+      .from('subcategorias')
+      .select('prefijo_codigo')
+      .eq('id', subcategoriaId)
+      .single();
+
+    if (subcategoria?.prefijo_codigo) {
+      prefijo = prefijo + subcategoria.prefijo_codigo;
+    }
+  }
+
+  const { data: existentes } = await supabaseAdmin
+    .from('productos')
+    .select('codigo')
+    .like('codigo', `${prefijo}%`);
+
+  const codigos = (existentes || []).map((p: { codigo: string }) => p.codigo);
+  return generarSiguienteCodigo(codigos, prefijo);
+}
 
 function getSupabaseAdmin() {
   const supabaseUrl = process.env.NEXT_PUBLIC_SUPABASE_URL;
@@ -93,18 +124,31 @@ export async function POST(request: Request) {
 
       return NextResponse.json({ success: true, productos: data, count: data?.length || 0 });
     } else {
-      // Insert individual
-      const { data, error } = await supabaseAdmin
-        .from('productos')
-        .insert(body)
-        .select()
-        .single();
+      // Insert individual, con reintento ante colisión de código (UNIQUE constraint)
+      let productoData = { ...body };
+      const maxIntentos = 5;
 
-      if (error) {
+      for (let intento = 1; intento <= maxIntentos; intento++) {
+        const { data, error } = await supabaseAdmin
+          .from('productos')
+          .insert(productoData)
+          .select()
+          .single();
+
+        if (!error) {
+          return NextResponse.json({ success: true, producto: data });
+        }
+
+        if (error.code === '23505' && intento < maxIntentos) {
+          const nuevoCodigo = await regenerarCodigo(supabaseAdmin, productoData.modulo_id, productoData.subcategoria_id);
+          productoData = { ...productoData, codigo: nuevoCodigo };
+          continue;
+        }
+
         return NextResponse.json({ error: error.message }, { status: 500 });
       }
 
-      return NextResponse.json({ success: true, producto: data });
+      return NextResponse.json({ error: 'No se pudo generar un código único' }, { status: 500 });
     }
   } catch (error: any) {
     return NextResponse.json({ error: error.message }, { status: 500 });
